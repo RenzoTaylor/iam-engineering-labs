@@ -25,12 +25,12 @@ My goal within this portfolio isn't just to understand how to configure access, 
 
 ## Engineering Labs
 
-| Lab | Project | Status |
-| --- | --- | --- |
-| 01 | Identity Provisioning | Complete |
-| 02 | Group-Based Access | Complete |
-| 03 | Administrative Roles | Complete |
-| 04 | Azure Role-Based Access Control (RBAC) | Complete |
+| Lab | Project | Licensing Tier | Status |
+| --- | --- | --- | --- |
+| 01 | Identity Provisioning | Entra ID Free | Complete |
+| 02 | Group-Based Access | Entra ID Free | Complete |
+| 03 | Administrative Roles | Entra ID Free | Complete |
+| 04 | Azure Role-Based Access Control (RBAC) | Entra ID Free | Complete |
 
 Additional labs will be added as I complete them.
 
@@ -40,7 +40,7 @@ Each lab is documented as a technical case study covering the business requireme
 
 I've also included troubleshooting experiences where applicable. In some cases, the initial implementation didn't work as expected, which provided an opportunity to investigate the issue and better understand the technology.
 
-All implementations are performed within my personal lab environment. Hypothetical engineering scenarios are distinguished from actual configurations and testing results.
+All implementations are performed within my personal lab environment. Throughout the documentation, I make it clear which scenarios I worked through hands-on and which were discussed conceptually.
 
 ## Future Development
 
