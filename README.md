@@ -1,11 +1,11 @@
 
 # IAM Engineering Portfolio
 
-This is an ongoing project I started to build on my existing cybersecurity and Active Directory experience while developing more hands-on experience with Identity and Access Management (IAM) in Microsoft Entra ID and Azure.
+This is an ongoing engineering portfolio I started to build on my existing cybersecurity and Active Directory experience while developing more hands-on experience with Identity and Access Management (IAM) in Microsoft Entra ID and Azure.
 
-For this project, I'm using a simulated organization called Westbridge Identity Services. Each lab is built around a business requirement that I would expect to encounter in an enterprise environment.
+For this project, I'm using a simulated organization called Westbridge Identity Services, so each lab is built around a business requirement that I would expect to encounter in this enterprise environment.
 
-My goal isn't just to understand how to configure access, but to understand why certain configurations make sense, how permissions interact, and how to troubleshoot issues when access doesn't work as expected.
+My goal within this portfolio isn't just to understand how to configure access, but to understand why certain configurations make sense, how permissions interact, and how to troubleshoot issues when access doesn't work as expected.
 
 ## Project Goals
 
