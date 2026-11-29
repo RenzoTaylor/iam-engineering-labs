@@ -63,6 +63,14 @@ I created James as a cloud-only member within Microsoft Entra ID and configured 
 
 The usage location was configured to support future license assignments if required.
 
+**Initial Identity Configuration**
+
+![James Carter - Initial identity configuration](screenshots/01-user-overview.png)
+
+**Employee Profile Attributes**
+
+![James Carter - Employee profile attributes](screenshots/02-user-properties.png)
+
 ## Troubleshooting and Remediation
 
 During the lab, I worked through a scenario in which James's department needed to be corrected from IT to Security.
@@ -70,6 +78,12 @@ During the lab, I worked through a scenario in which James's department needed t
 Rather than recreating the account, I updated the department attribute on his existing identity.
 
 This also highlighted the importance of maintaining accurate employee attributes, particularly in environments where department information may be used to determine dynamic group membership or automated access assignments.
+
+**Department Attribute Correction**
+
+![Updated department attribute](screenshots/03-department-update.png)
+
+The department attribute was updated from IT to Security without recreating the identity.
 
 ## Validation and Testing
 
