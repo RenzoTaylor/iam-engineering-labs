@@ -1,5 +1,5 @@
 
-# Lab 01 — Identity Provisioning
+# Lab 01 - Identity Provisioning
 
 ## Project Overview
 
