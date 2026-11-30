@@ -52,7 +52,7 @@ I created a security group within Microsoft Entra ID using the following configu
 
 ![Security group overview](screenshots/01-group-overview.png)
 
-*Figure 1 — Security group configuration following successful creation.*
+*Figure 1 - Security group configuration following successful creation.*
 
 ### Group Membership Assignment
 
@@ -62,7 +62,7 @@ This established his membership within the Security department's access manageme
 
 ![Security group members](screenshots/02-group-members.png)
 
-*Figure 2 — James Carter listed as a direct member of SG-WIS-Security.*
+*Figure 2 - James Carter listed as a direct member of SG-WIS-Security.*
 
 ## Validation and Testing
 
@@ -75,7 +75,7 @@ I wanted to confirm that the membership was reflected on both sides rather than 
 
 ![User group membership verification](screenshots/03-user-membership-verification.png)
 
-*Figure 3 — Group membership verified from James Carter's user profile.*
+*Figure 3 - Group membership verified from James Carter's user profile.*
 
 ## Troubleshooting and Remediation
 
@@ -87,7 +87,7 @@ I reviewed the application assignments associated with SG-WIS-Security and confi
 
 ![Group application assignments](screenshots/04-application-assignments.png)
 
-*Figure 4 — No application assignments associated with SG-WIS-Security.*
+*Figure 4 - No application assignments associated with SG-WIS-Security.*
 
 This reinforced an important distinction: being a member of a security group does not automatically grant access to a resource. The group must also have the appropriate permissions or application assignments.
 
