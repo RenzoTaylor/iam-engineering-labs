@@ -1,5 +1,5 @@
 
-# Lab 02 — Group-Based Access
+# Lab 02 - Group-Based Access
 
 ## Project Overview
 
