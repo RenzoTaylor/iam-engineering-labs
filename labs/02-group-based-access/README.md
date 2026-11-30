@@ -3,40 +3,42 @@
 
 ## Project Overview
 
-Building on the identity provisioning work completed in Lab 1, I wanted to explore how access could be managed through security groups rather than assigning permissions to individual users.
+Building on the identity provisioning work I completed in Lab 1, I worked through a scenario involving group-based access management within Microsoft Entra ID.
 
-For this lab, I focused on establishing a security group within Microsoft Entra ID that could be used to manage access to approved security resources at Westbridge Identity Services.
+The focus of this lab was to establish a more manageable approach to access administration by organizing users into security groups rather than managing access individually.
 
 ## Lab Environment
 
 - **Identity Platform:** Microsoft Entra ID
 - **Licensing Tier:** Entra ID Free
-- **Membership Type:** Assigned
+- **Identity Type:** Cloud-only
 - **Status:** Complete
 
 ## Business Requirements
 
-Westbridge Identity Services needed a centralized way to manage access to security-related resources.
+Westbridge Identity Services needed a centralized way to manage access to resources intended for employees within its Security department.
 
-Rather than managing access individually for each employee, the organization needed an approach that would make granting, reviewing, and removing access more manageable as the organization grows.
+Following James Carter's department change from IT to Security in Lab 1, the organization needed a way to incorporate his identity into its group-based access management structure.
 
 ## Project Goals
 
-- Implement group-based access management within Microsoft Entra ID.
-- Determine the appropriate group type and membership method.
-- Configure and verify security group membership.
-- Understand the relationship between group membership and resource access.
-- Investigate potential causes of group-based access issues.
+- Establish a security group for the Security department.
+- Implement assigned group membership.
+- Reduce reliance on individual access assignments.
+- Verify group membership from both the group and user perspectives.
+- Understand the relationship between group membership and resource authorization.
 
 ## Engineering Decisions
 
 I chose to use a security group rather than a Microsoft 365 group because the business requirement was centered around access management, not collaboration.
 
-I also chose assigned membership because access to security resources should be based on approved access requirements rather than automatically granted based on an employee's department or job title.
+I also chose assigned membership, which allowed me to explicitly control who was added to the group. Dynamic membership was not available under the Entra ID Free licensing tier used during this lab.
 
-This approach allows administrators to control who is added to the group and manage future resource assignments at the group level rather than individually.
+Managing access through security groups makes more sense to me from an administrative standpoint, particularly as an organization grows. Rather than managing resource permissions separately for every employee, administrators can assign permissions to a group and manage access through its membership.
 
 ## Technical Implementation
+
+### Security Group Configuration
 
 I created a security group within Microsoft Entra ID using the following configuration:
 
@@ -45,53 +47,77 @@ I created a security group within Microsoft Entra ID using the following configu
 | Group Name | SG-WIS-Security |
 | Group Type | Security |
 | Membership Type | Assigned |
+| Source | Cloud |
 | Description | Security group for managing access to approved Westbridge Identity Services security resources. |
-| Member | James Carter |
 
-I added James Carter, the identity provisioned in Lab 1, to the security group.
+![Security group overview](screenshots/01-group-overview.png)
 
-The group was established as a means of managing future access assignments. No enterprise applications or resource permissions were assigned to the group during this lab.
+*Figure 1 — Security group configuration following successful creation.*
 
-## Troubleshooting and Remediation
+### Group Membership Assignment
 
-While reviewing the relationship between group membership and application access, I explored the enterprise applications associated with the group.
+Using the identity I provisioned in Lab 1, I added James Carter as a direct member of SG-WIS-Security.
 
-One important distinction I made during this lab was that adding a user to a security group does not automatically grant access to a resource. The group itself must be assigned the appropriate permissions or application access.
+This established his membership within the Security department's access management group without requiring changes to his existing identity.
 
-If a user is unable to access a resource despite being a member of the appropriate security group, I would verify both the user's membership and the group's access assignments before making any changes to the user's individual permissions.
+![Security group members](screenshots/02-group-members.png)
+
+*Figure 2 — James Carter listed as a direct member of SG-WIS-Security.*
 
 ## Validation and Testing
 
-I verified the group membership from two different perspectives within Microsoft Entra ID:
+After adding James to the security group, I verified the membership from two locations within Microsoft Entra ID:
 
-- Reviewed the security group's membership and confirmed that James Carter was listed as a member.
-- Reviewed James Carter's group memberships and confirmed that SG-WIS-Security was listed.
+- The security group's Members page.
+- James Carter's individual Groups page.
 
-This confirmed that the group membership was successfully configured.
+I wanted to confirm that the membership was reflected on both sides rather than relying solely on the initial assignment.
+
+![User group membership verification](screenshots/03-user-membership-verification.png)
+
+*Figure 3 — Group membership verified from James Carter's user profile.*
+
+## Troubleshooting and Remediation
+
+One of the scenarios I worked through involved a user who was successfully added to a security group but was still unable to access an intended application.
+
+Rather than immediately removing and re-adding the user, I considered whether the group itself had been granted access to the application.
+
+I reviewed the application assignments associated with SG-WIS-Security and confirmed that no applications had been assigned to the group.
+
+![Group application assignments](screenshots/04-application-assignments.png)
+
+*Figure 4 — No application assignments associated with SG-WIS-Security.*
+
+This reinforced an important distinction: being a member of a security group does not automatically grant access to a resource. The group must also have the appropriate permissions or application assignments.
+
+Although I verified the group's application assignment state, the application access issue itself was a hypothetical troubleshooting scenario.
 
 ## Testing Limitations
 
-Although the security group and its membership were successfully configured, no enterprise application was assigned to the group during this lab.
-
-As a result, application-level access was not tested. The scope of this implementation was limited to security group configuration and membership verification.
+- No enterprise applications were assigned to the security group during this lab.
+- Application-level access was not functionally tested.
+- Dynamic group membership was not implemented under the existing licensing tier.
+- Group-based Azure resource authorization was explored separately in Lab 4.
 
 ## Successes and Achievements
 
-- Successfully created a security group for managing access to security resources.
-- Configured assigned group membership.
-- Verified group membership from both the user and group perspectives.
+- Successfully created a cloud-based security group.
+- Added an existing employee identity as a direct group member.
+- Verified membership from both the group and user perspectives.
+- Confirmed the group's application assignment state.
 - Established a security group that could be used for future access assignments.
 
 ## Lessons Learned
 
-- Security groups and Microsoft 365 groups serve different purposes.
-- Group membership alone does not grant access to a resource.
-- Group-based access management reduces the need to manage individual permission assignments.
-- Troubleshooting access issues requires reviewing both group membership and the permissions assigned to the group.
+- Group membership and resource authorization are two separate configurations.
+- Security groups provide a more scalable approach to access management than individual permission assignments.
+- When troubleshooting access issues, verifying group membership is only one part of the process. The permissions associated with the group also need to be reviewed.
+- Accurate employee attributes become increasingly important when transitioning from assigned to dynamic group membership.
 
 ## Recommendations for Improvement
 
-- Explore dynamic group membership and attribute-based access assignments.
+- Explore dynamic group membership based on employee attributes after upgrading the Entra ID licensing tier.
 - Implement group-based access to enterprise applications.
-- Incorporate periodic access reviews to ensure group membership remains appropriate.
+- Establish group ownership and periodic membership reviews.
 - Explore automated group membership management using Microsoft Graph and PowerShell.
