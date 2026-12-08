@@ -32,7 +32,7 @@ Following James Carter's department change from IT to Security in Lab 1, the org
 
 I chose to use a security group rather than a Microsoft 365 group because the business requirement was centered around access management, not collaboration.
 
-I also chose assigned membership, which allowed me to explicitly control who was added to the group. Dynamic membership was not available under the Entra ID Free licensing tier used during this lab.
+I also chose assigned membership, which allowed me to explicitly control who was added to the group. There may be a preference to leverage dynamic membership, but that wasn't available under the Entra ID Free licensing tier used during this lab.
 
 Managing access through security groups makes more sense to me from an administrative standpoint, particularly as an organization grows. Rather than managing resource permissions separately for every employee, administrators can assign permissions to a group and manage access through its membership.
 
