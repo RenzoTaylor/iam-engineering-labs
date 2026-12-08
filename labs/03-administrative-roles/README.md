@@ -120,7 +120,7 @@ Although the Helpdesk Administrator role documentation identifies restrictions o
 
 As a result, the test did not independently validate the role-based restriction against a cloud-managed Global Administrator account.
 
-This lab was completed using Microsoft Entra ID Free. Privileged Identity Management (PIM), eligible role assignments, and time-based privilege activation were not implemented.
+This lab was completed using Microsoft Entra ID Free, so Privileged Identity Management (PIM), eligible role assignments, and time-based privilege activation were not implemented.
 
 ## Lessons Learned
 
@@ -128,7 +128,7 @@ One of my main takeaways from this lab was the importance of understanding the p
 
 The password reset troubleshooting scenario also reinforced that an unsuccessful administrative action does not automatically indicate a permissions issue. Understanding how an identity authenticates and where its credentials are managed is just as important when determining the cause of an access-related issue.
 
-This lab also introduced the concept of standing administrative privileges through direct role assignments. As I expand my lab environment to include Microsoft Entra ID P2, I plan to build on this implementation by exploring Privileged Identity Management (PIM), eligible role assignments, and just-in-time administrative access.
+This lab also introduced the concept of standing administrative privileges through direct role assignments, but as I expand my lab environment to include Microsoft Entra ID P2, I plan to build on this implementation by exploring Privileged Identity Management (PIM), eligible role assignments, and just-in-time administrative access.
 
 ## Status
 
